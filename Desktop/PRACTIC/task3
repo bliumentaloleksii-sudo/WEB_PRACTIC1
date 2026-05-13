@@ -1,0 +1,38 @@
+import torch
+
+# 1. Створюємо два випадкових тензори (5, 5)
+tensor_A = torch.rand(5, 5)
+tensor_B = torch.rand(5, 5)
+
+# 2. Відпрацювання torch.ge() (Greater або Equal: >=) та torch.lt()
+print("Результат torch.ge(A, B):\n", torch.ge(tensor_A, tensor_B))
+print("Результат torch.lt(A, B):\n", torch.lt(tensor_A, tensor_B))
+
+# 3. Відпрацювання torch.where(condition, x, y)
+# Умова: якщо A >= B, беремо A, інакше B
+res_where = torch.where(tensor_A >= tensor_B, tensor_A, tensor_B)
+print("\nРезультат torch.where (поелементний максимум):\n", res_where)
+
+# 4. Вилучення рядка та стовпця
+# Вилучаємо 2 рядок (індекс 1) з A беремо рядок 0, пропускаємо 1, беремо від 2 і до кінця
+tensor_A_mod = torch.cat((tensor_A[:1, :], tensor_A[2:, :]), dim=0)
+
+# Вилучаємо 1 стовпчик (індекс 0) з B беремо всі рядки, а стовпці починаючи з індексу 1
+tensor_B_mod = tensor_B[:, 1:]
+
+print(f"\nРозмір A після вилучення 2-го рядка: {tensor_A_mod.shape}")
+print(f"Розмір B після вилучення 1-го стовпця: {tensor_B_mod.shape}")
+
+# 5. Визначення максимального елемента рядка (dim=1) та середнього по стовпцю (dim=0)
+max_in_rows_A = torch.max(tensor_A, dim=1).values
+mean_in_cols_B = torch.mean(tensor_B, dim=0)
+print("\nМаксимальні елементи кожного рядка тензора A:\n", max_in_rows_A)
+print("Середнє значення кожного стовпця тензора B:\n", mean_in_cols_B)
+
+# 6. Об'єднання тензорів за допомогою torch.stack() 
+# Використовую початкові тензори A та B (5x5) бо вище ми змінили розміри A_mod (4x5) та B_mod (5x4)
+stack_v = torch.stack((tensor_A, tensor_B), dim=0) # Створює новий вимір "по вертикалі" (на початку)
+stack_h = torch.stack((tensor_A, tensor_B), dim=1) # Створює новий вимір "по горизонталі" (в середині)
+
+print(f"\nРозмір після stack по dim=0: {stack_v.shape}")
+print(f"Розмір після stack по dim=1: {stack_h.shape}")
